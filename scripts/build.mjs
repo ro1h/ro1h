@@ -50,12 +50,16 @@ ${text('Full-Stack Developer & Product Builder',cx,by+(mob?36:42),mob?15.5:21,c.
  `.glow{animation:g 9s ease-in-out infinite}@keyframes g{50%{opacity:.6}}`)}
 
 const P={asyqa:['Asyqa','A customizable link-in-bio platform that feels like your own website.'],holoatlas:['HoloAtlas','Pokémon card tracking, scanning, market prices and portfolio management.']};
-function card(k,m,mob){const c=T[m],[n,d]=P[k],w=mob?326:415,x=mob?0:(k=='asyqa'?0:7),W=mob?326:422,z=mob?15.5:15.5;
- const L=wrap(d,z,w-44),ih=f(w*433/854),top=70+L.length*22+12,h=f(top+ih),H=mob?h+14:h;
- return svg(W,H,`${n}. ${d}`,`<defs><clipPath id="c"><rect x="${x}" width="${w}" height="${h}" rx="16"/></clipPath></defs>${panel(x,0,w,h,c)}
+// One image for both cards, so they can never wrap or misalign, whatever the column width.
+function card(k,m,mob,x,oy){const c=T[m],[n,d]=P[k],w=mob?326:415,z=15.5;
+ const L=wrap(d,z,w-44),ih=f(w*433/854),top=70+L.length*22+12,h=f(top+ih);
+ return [h,`<g transform="translate(0 ${oy})"><defs><clipPath id="${k}"><rect x="${x}" width="${w}" height="${h}" rx="16"/></clipPath></defs>${panel(x,0,w,h,c)}
 ${k=='asyqa'?alogo(m,x+20,23,22):hlogo(x+22,22,24)}${text(n,x+58,41,21,c.ink,{w:600,t:-.4})}
 ${L.map((l,i)=>text(l,x+22,72+i*22,z,c.dim)).join('')}
-<g clip-path="url(#c)"><image href="${b64(`sources/shot-${k}.jpg`,'image/jpeg')}" x="${x}" y="${top}" width="${w}" height="${ih}" preserveAspectRatio="xMidYMin slice"/></g><path d="M${x} ${top}h${w}" stroke="${m=='dark'?'#26365E':c.ln}"/><rect x="${x+.5}" y=".5" width="${w-1}" height="${h-1}" rx="15.5" fill="none" stroke="${m=='dark'?'#26365E':c.ln}"/>`)}
+<g clip-path="url(#${k})"><image href="${b64(`sources/shot-${k}.jpg`,'image/jpeg')}" x="${x}" y="${top}" width="${w}" height="${ih}" preserveAspectRatio="xMidYMin slice"/></g><path d="M${x} ${top}h${w}" stroke="${m=='dark'?'#26365E':c.ln}"/><rect x="${x+.5}" y=".5" width="${w-1}" height="${h-1}" rx="15.5" fill="none" stroke="${m=='dark'?'#26365E':c.ln}"/></g>`]}
+function projects(m,mob){const[h1,a]=card('asyqa',m,mob,0,0),[h2,b]=card('holoatlas',m,mob,mob?0:431,mob?h1+14:0);
+ return svg(mob?326:846,mob?f(h1+14+h2):Math.max(h1,h2),Object.values(P).map(p=>p.join('. ')).join(' '),a+b)}
+
 
 function crm(m,mob){const c=T[m],W=mob?326:846,H=mob?98:74,s='One CRM for eighteen industries, with a customer portal and team chat.';
  const st='In development';const sw=width(st,14.5,500),sx=mob?22:W-22-sw,sy=mob?102:42;
@@ -81,12 +85,12 @@ ${v.map((a,i)=>a?`<path d="M${X(i)} ${y0}V${Y(cu[i])}" stroke="${c.bl}" stroke-o
 <path d="${d}V${y0}H${X(0)}Z" fill="url(#a)"/><path d="M${x0} ${y0+.5}H${x1}" stroke="${c.ln}"/><path d="${d}" fill="none" stroke="${c.bl}" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(N-1)}" cy="${Y(tot)}" r="4" fill="${c.bl}"/>
 ${mon.map(([i,l])=>`<path d="M${X(i)} ${y0}v5" stroke="${c.dim}"/>`+text(l,X(i),y0+21,13,c.dim,{a:'middle'})).join('')}`)}
 
-function btn(n,ic,k,m,mob){const c=T[m],w=mob?326:415,x=mob?0:k*7,W=mob?326:422,h=mob?56:54,H=mob?h+10:h,tw=width(n,16,500),s=x+(w-tw-32)/2;
+function btn(n,ic,k,m,mob){const c=T[m],w=mob?158:415,x=k*(mob?5:7),W=mob?163:422,h=54,H=h,tw=width(n,16,500),s=x+(w-tw-32)/2;
  return svg(W,H,n,panel(x,0,w,h,c,14)+icon(ic,s,h/2-11,22,c.ink)+text(n,s+32,h/2+5.6,16,c.ink,{w:500}))}
 
 fs.mkdirSync(OUT,{recursive:true});
 const A=JSON.parse(fs.readFileSync(D+'activity.json')),end=new Date(A.end+'T00:00:00Z'),only=process.argv.includes('--activity');
 for(const m of['dark','light'])for(const mob of[0,1]){const w=(n,s)=>fs.writeFileSync(`${OUT}${n}-${m}${mob?'-mobile':''}.svg`,s.replace(/\n/g,''));
  w('activity',activity(m,mob,A.days,end,A.noun));if(only)continue;
- w('hero',hero(m,mob));w('asyqa',card('asyqa',m,mob));w('holoatlas',card('holoatlas',m,mob));w('crm',crm(m,mob));w('stack',stack(m,mob));
- w('discord',btn('Message me on Discord','Discord',0,m,mob));w('repos',btn('Browse my repositories','GitHub',1,m,mob))}
+ w('hero',hero(m,mob));w('projects',projects(m,mob));w('crm',crm(m,mob));w('stack',stack(m,mob));
+ w('discord',btn(mob?'Discord':'Message me on Discord','Discord',0,m,mob));w('repos',btn(mob?'Repositories':'Browse my repositories','GitHub',1,m,mob))}
