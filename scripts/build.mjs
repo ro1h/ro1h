@@ -3,7 +3,7 @@
 // node scripts/build.mjs --activity  only the activity chart
 import fs from 'node:fs';
 const D=new URL('.',import.meta.url).pathname,OUT=D+'../assets/';
-const G=JSON.parse(fs.readFileSync(D+'glyphs.json')),I=JSON.parse(fs.readFileSync(D+'icons.json'));
+const G=JSON.parse(fs.readFileSync(D+'glyphs.json')),I=JSON.parse(fs.readFileSync(D+'icons.json')),LI=JSON.parse(fs.readFileSync(D+'line-icons.json'));
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(D+f).toString('base64')}`;
 const T={
  dark:{ink:'#F5F7FB',dim:'#9AA3B5',ln:'#20252F',pn:'#0B0D12',pt:'#161A22',bl:'#3F7DFF',bg:'#05070C',lite:.62},
@@ -54,13 +54,31 @@ const S={Languages:['TypeScript','JavaScript','Python','Lua','PHP'],Frontend:['R
 function stack(m,mob){const c=T[m],L=Object.values(S).flat(),n=mob?4:8,g=mob?8:10,W=mob?326:846,w=(W-g*(n-1))/n,h=mob?80:96,H=Math.ceil(L.length/n)*(h+g)-g,z=mob?26:32;
  return svg(W,H,Object.entries(S).map(([k,v])=>`${k}: ${v.join(', ')}`).join('. ').replace('&','and'),`<defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="${c.pt}"/><stop offset="1" stop-color="${c.pn}"/></linearGradient></defs>`+L.map((t,i)=>{const x=(i%n)*(w+g),y=(i/n|0)*(h+g);return `<rect x="${f(x+.5)}" y="${y+.5}" width="${f(w-1)}" height="${h-1}" rx="${mob?13:15}" fill="url(#k)" stroke="${c.ln}"/>`+icon(t,x+w/2-z/2,y+(mob?15:19),z,c.ink)+text(t.replace(' CSS','').replace(mob?'PostgreSQL':'\0','Postgres'),x+w/2,y+h-(mob?14:17),mob?12.5:14,c.dim,{w:500,a:'middle'})}).join(''))}
 
-function activity(m,mob,days,end,noun){const c=T[m],N=60,W=mob?326:846,H=mob?190:148;
- const ds=[...Array(N)].map((_,i)=>new Date(+end-(N-1-i)*864e5)),v=ds.map(d=>days[d.toISOString().slice(0,10)]||0),s=v.reduce((a,b)=>a+b,0),q=v.filter(Boolean).length,mx=Math.max(1,...v);
- const x0=mob?22:252,x1=W-24,y0=mob?156:112,bh=mob?72:88,st=(x1-x0)/N,bw=st*.68,nz=mob?42:54,nx=mob?20:21,nw=width(String(s),nz,600,-2);
- return svg(W,H,`${s} ${noun} in the last ${N} days, on ${q} active days`,panel(0,0,W,H,c,20)
- +text(String(s),nx,mob?56:70,nz,c.ink,{w:600,t:-2})+(mob?text(noun,nx+nw+12,38,14.5,c.ink,{w:500})+text(`in the last ${N} days`,nx+nw+12,57,14.5,c.dim):text(noun,23,99,15,c.ink,{w:500})+text(`in the last ${N} days`,23,120,15,c.dim))
- +v.map((a,i)=>{const h=a?Math.max(bw,bh*a/mx):bw;return `<rect x="${f(x0+i*st)}" y="${f(y0-h)}" width="${f(bw)}" height="${f(h)}" rx="${f(bw/2)}" fill="${a?c.bl:c.ln}"/>`}).join('')
- +ds.map((d,i)=>d.getUTCDate()==1?text(d.toLocaleString('en',{month:'short',timeZone:'UTC'}),x0+i*st,y0+21,13.5,c.dim):'').join(''))}
+const nf=v=>v.toLocaleString('en-US');
+// days: {date: count} for the last year; total: GitHub's own yearly total, the number shown on the profile.
+function activity(m,mob,days,end,total){const c=T[m],W=mob?326:846,H=mob?330:300,N=26,p=mob?20:28;
+ const day=i=>new Date(+end-i*864e5),get=d=>days[d.toISOString().slice(0,10)]||0;
+ const off=6-end.getUTCDay(),wk=[...Array(N)].map((_,w)=>{const s=(N-1-w)*7-off;return{d:day(s+6),v:[0,1,2,3,4,5,6].reduce((a,k)=>a+(s+k<0?0:get(day(s+k))),0)}});
+ const last=[...Array(60)].reduce((a,_,i)=>a+get(day(i)),0),act=Object.values(days).filter(Boolean).length,mx=Math.max(1,...wk.map(w=>w.v));
+ const st=[[nf(total),'contributions','in the last year'],[nf(last),'contributions','in the last 60 days'],[nf(act),'active days','in the last year']];
+ const x0=p,x1=W-p,y0=H-42,bh=mob?120:118,sw=(x1-x0)/N,bw=sw*(mob?.7:.74);let pm=-1,o='';
+ if(!mob)st.forEach(([a,b,d],i)=>{const x=p+i*284;if(i)o+=`<path d="M${x-24.5} 28V102" stroke="${c.ln}"/>`;o+=text(a,x-2,72,52,c.ink,{w:600,t:-2.2})+text(b,x,97,15.5,c.ink,{w:500})+text(d,x+width(b,15.5,500)+5,97,15.5,c.dim)});
+ else o+=text(st[0][0],p-2,60,50,c.ink,{w:600,t:-2.2})+text('contributions',p,84,15.5,c.ink,{w:500})+text('in the last year',p+width('contributions ',15.5,500),84,15.5,c.dim)+text(`${st[1][0]} in 60 days, ${st[2][0]} active days`,p,107,15,c.dim);
+ wk.forEach((w,i)=>{const h=w.v?Math.max(8,bh*w.v/mx):6,x=x0+i*sw,mo=w.d.getUTCMonth();o+=`<rect x="${f(x)}" y="${f(y0-h)}" width="${f(bw)}" height="${f(h)}" rx="${Math.min(mob?3:6,h/2)}" fill="${w.v?'url(#b)':c.ln}"/>`;
+  if(mo!=pm){if((pm>=0||w.d.getUTCDate()<=14)&&i<N-1)o+=text(w.d.toLocaleString('en',{month:'short',timeZone:'UTC'}),x,y0+24,13.5,c.dim);pm=mo}});
+ return svg(W,H,st.map(q=>q.join(' ')).join(', '),`<defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x2="0" y1="${y0-bh}" y2="${y0}"><stop stop-color="${m=='dark'?'#7FAEFF':'#1D4ED8'}"/><stop offset="1" stop-color="${m=='dark'?'#1F5BFF':'#4C86FF'}"/></linearGradient></defs>`+panel(0,0,W,H,c,20)+o)}
+
+const line=(n,x,y,z,col)=>`<g transform="translate(${x} ${y})scale(${f(z/24)})" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LI[n]}</g>`;
+const SV=[['saas','SaaS and web apps','Accounts, 2FA, roles, billing and realtime chat, from database to interface.'],['web','Websites','Business and community sites with an admin panel you can run yourself.'],['bot','Discord bots','Moderation, tickets, staff applications, radio and live dashboards.'],['game','FiveM scripts','Lua and TypeScript systems and interfaces for GTA roleplay servers.'],['auto','AI and automation','Assistants, skills and scripts that take over repetitive work.'],['app','Tools and desktop apps','Stream overlays, command-line tools and Windows software.']];
+function services(m,mob){const c=T[m],n=mob?1:3,g=mob?10:14,W=mob?326:846,w=(W-g*(n-1))/n,h=mob?116:178,H=6/n*(h+g)-g;
+ return svg(W,H,SV.map(s=>`${s[1]}: ${s[2]}`).join(' '),SV.map(([ic,t,d],i)=>{const x=f((i%n)*(w+g)),y=(i/n|0)*(h+g),L=wrap(d,15,mob?W-86:w-44);
+  return `<g transform="translate(${x} ${y})">${panel(0,0,w,h,c,18)}`+(mob?line(ic,20,22,26,c.bl)+text(t,64,41,18,c.ink,{w:600,t:-.3})+L.map((l,j)=>text(l,64,64+j*20,15,c.dim)).join(''):line(ic,22,22,28,c.bl)+text(t,22,82,18,c.ink,{w:600,t:-.3})+L.map((l,j)=>text(l,22,108+j*21,15,c.dim)).join(''))+'</g>'}).join(''))}
+
+const RP={lumivo:['play','Lumivo','Real-time video upscaling, AI frame generation and HDR on your GPU. A Windows app in alpha, built on an earlier GPL project.','C++, QML, HLSL'],repodoctor:['shield','RepoDoctor','Finds API keys, tokens and passwords before they reach GitHub. Seventeen detectors, and nothing leaves your machine.','TypeScript, Node.js'],vault:['vault','ROWN VAULT','Free AI tools, prompts and templates you can download and use right away, with steps for each one.','Python, React, Claude']};
+function repo(k,m,mob){const c=T[m],[ic,t,d,tech]=RP[k],W=mob?326:846,L=wrap(d,15,mob?W-40:560),h=mob?72+L.length*21+34:104;
+ return svg(W,h,`${t}. ${d} ${tech}.`,panel(0,0,W,h,c,18)+(mob?line(ic,20,20,26,c.bl)+text(t,58,40,19,c.ink,{w:600,t:-.4})+L.map((l,i)=>text(l,20,72+i*21,15,c.dim)).join('')+text(tech,20,h-20,14,c.ink,{w:500})
+  :line(ic,24,36,32,c.bl)+text(t,80,37,19,c.ink,{w:600,t:-.4})+L.map((l,i)=>text(l,80,62+i*21,15,c.dim)).join('')+text(tech,W-54,58,14.5,c.ink,{w:500,a:'end'}))
+  +`<path transform="translate(${W-42} ${mob?24:44})" d="M4 13L13 4M6 4h7v7" fill="none" stroke="${c.dim}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`)}
 
 function btn(n,ic,k,m,mob){const c=T[m],w=mob?158:415,x=k*(mob?5:7),W=mob?163:422,h=54,H=h,tw=width(n,16,500),s=x+(w-tw-32)/2;
  return svg(W,H,n,(k?panel(x,0,w,h,c,16):`<rect width="${w}" height="${h}" rx="16" fill="#2563EB"/>`)+icon(ic,s,h/2-11,22,k?c.ink:'#fff')+text(n,s+32,h/2+5.6,16,k?c.ink:'#fff',{w:500}))}
@@ -68,6 +86,7 @@ function btn(n,ic,k,m,mob){const c=T[m],w=mob?158:415,x=k*(mob?5:7),W=mob?163:42
 fs.mkdirSync(OUT,{recursive:true});
 const A=JSON.parse(fs.readFileSync(D+'activity.json')),end=new Date(A.end+'T00:00:00Z'),only=process.argv.includes('--activity');
 for(const m of['dark','light'])for(const mob of[0,1]){const w=(n,s)=>fs.writeFileSync(`${OUT}${n}-${m}${mob?'-mobile':''}.svg`,s.replace(/\n/g,''));
- w('activity',activity(m,mob,A.days,end,A.noun));if(only)continue;
+ w('activity',activity(m,mob,A.days,end,A.total));if(only)continue;
+ w('services',services(m,mob));for(const k in RP)w(k,repo(k,m,mob));
  w('hero',hero(m,mob));w('projects',projects(m,mob));w('crm',crm(m,mob));w('stack',stack(m,mob));
  w('discord',btn(mob?'Discord':'Message me on Discord','Discord',0,m,mob));w('repos',btn(mob?'Repositories':'Browse my repositories','GitHub',1,m,mob))}
