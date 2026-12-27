@@ -1,36 +1,15 @@
-<img alt="Rowan, full-stack developer from the Netherlands" src="./assets/header-dark.svg" width="100%">
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/hero-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img src="./assets/hero-light.svg" width="846" alt="Rowan. Full-Stack Developer and Product Builder, the Netherlands."></picture>
 
-Hey, I'm Rowan. I build web apps, SaaS, FiveM scripts, Discord bots and whatever else I need. Right now most of my time goes into [Asyqa](https://asyqa.com/) and [HoloAtlas](https://holoatlas.eu/).
+I'm Rowan, a full-stack developer in the Netherlands. I build SaaS products, web apps and the automation behind them. Right now most of my time goes into **Asyqa** and **HoloAtlas**.
 
-[Discord](https://discord.com/users/1364998854537384077) &nbsp;·&nbsp; [asyqa.com](https://asyqa.com/) &nbsp;·&nbsp; [holoatlas.eu](https://holoatlas.eu/)
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/asyqa-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/asyqa-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/asyqa-dark.svg"><img src="./assets/asyqa-light.svg" width="422" alt="Asyqa: a customizable link-in-bio platform that feels like your own website. Screenshot of the homepage."></picture><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/holoatlas-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/holoatlas-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/holoatlas-dark.svg"><img src="./assets/holoatlas-light.svg" width="422" alt="HoloAtlas: Pokémon card tracking, scanning, market prices and portfolio management. Screenshot of the homepage."></picture>
 
-<br>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/crm-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/crm-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/crm-dark.svg"><img src="./assets/crm-light.svg" width="846" alt="Asyqa CRM, in development: one CRM for eighteen industries, with a customer portal and team chat."></picture>
 
-### How I got here
+### Stack
 
-<img alt="It started with FiveM scripts, then came Discord bots, then real websites with admin panels, and now my own products: Asyqa and HoloAtlas, with the Asyqa CRM next." src="./assets/story-dark.svg" width="100%">
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/stack-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/stack-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg"><img src="./assets/stack-light.svg" width="846" alt="Languages: TypeScript, JavaScript, Python, Lua, PHP. Frontend: React, Next.js, Tailwind CSS, Vite. Backend: Node.js, Fastify, Socket.io, Discord.js. Databases: MongoDB, MySQL, Supabase, PostgreSQL, Prisma, Redis. Infrastructure and tools: Docker, Caddy, Netlify, Vercel, Git."></picture>
 
-<br>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/activity-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity-light.svg" width="846" alt="My GitHub activity over the last 120 days, as a running total."></picture>
 
-### What I'm building
-
-<a href="https://asyqa.com/"><img alt="Asyqa, link-in-bio that feels like your own website. asyqa.com" src="./assets/site-asyqa.jpg" width="49%"></a>
-<a href="https://holoatlas.eu/"><img alt="HoloAtlas, Pokémon card prices, a scanner and a portfolio. holoatlas.eu" src="./assets/site-holoatlas.jpg" width="49%"></a>
-
-<img alt="Up next, the Asyqa CRM: one CRM for eighteen industries, with a customer portal, team chat and mandatory 2FA." src="./assets/asyqa-dark.svg" width="100%">
-
-<br>
-
-### What I've built
-
-<img alt="FiveM and GTA RP scripts, Discord bots, SaaS and web apps, websites, tools and apps" src="./assets/experience-dark.svg" width="100%">
-
-<br>
-
-### What I build with
-
-<img alt="TypeScript, JavaScript, Lua, PHP, Python, React, Next.js, Tailwind, Vite, Node.js, Fastify, Socket.io, Discord.js, MongoDB, MySQL, PostgreSQL, Supabase, Prisma, Redis, Docker, Caddy, Netlify, Vercel, Git" src="./assets/stack-dark.svg" width="100%">
-
-<br>
-
-Got an idea or a question? Send me a message on [Discord](https://discord.com/users/1364998854537384077).
+<a href="https://discord.com/users/1364998854537384077"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/discord-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/discord-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/discord-dark.svg"><img src="./assets/discord-light.svg" width="422" alt="Message me on Discord"></picture></a><a href="https://github.com/ro1h?tab=repositories"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/repos-dark-mobile.svg"><source media="(max-width: 767px)" srcset="./assets/repos-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/repos-dark.svg"><img src="./assets/repos-light.svg" width="422" alt="Browse my repositories"></picture></a>
